@@ -1,0 +1,15 @@
+name: Dkata
+version: '1.0-SNAPSHOT'
+main: player.dkata.Dkata
+api-version: '1.21'
+commands:
+  givekatana:
+    description: Выдать Катану Дракона
+    permission: brandish.give
+    permission-message: "§cУ вас нет прав (нужен статус OP)!"
+
+permissions:
+  dkata.give:
+    description: Позволяет выдавать Катану Дракона
+    default: op
+
