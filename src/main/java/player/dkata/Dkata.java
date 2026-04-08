@@ -57,14 +57,26 @@ public final class Dkata extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (command.getName().equalsIgnoreCase("givekatana") && sender instanceof Player player) {
+            player.sendMessage("§e[Debug] §fКоманда вызвана!"); // Лог 1
+
             ItemStack katana = new ItemStack(Material.NETHERITE_SWORD);
             ItemMeta meta = katana.getItemMeta();
+
             if (meta != null) {
                 meta.displayName(Component.text("Драконья Катана", NamedTextColor.GOLD));
+
+                // Устанавливаем модель
+                meta.setCustomModelData(10001);
+                player.sendMessage("§e[Debug] §fID модели установлен: " + meta.getCustomModelData()); // Лог 2
+
                 meta.getPersistentDataContainer().set(katanaKey, PersistentDataType.BYTE, (byte) 1);
                 katana.setItemMeta(meta);
+            } else {
+                player.sendMessage("§c[Error] §fItemMeta оказалась null!");
             }
+
             player.getInventory().addItem(katana);
+            player.sendMessage("§a[Debug] §fПредмет выдан в инвентарь."); // Лог 3
             return true;
         }
         return false;
